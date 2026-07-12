@@ -1,0 +1,53 @@
+<!DOCTYPE html> 
+<html>
+        <%- include('partials/head') %>
+    <body>
+        <%- include('partials/header') %>
+            <main>
+                
+                 <article class="article">
+
+                    <div class="article-column">
+
+                    <h1 class="article-headline">
+                        <%= article.headline %>
+                    </h1>
+
+                    <p class="byline">
+                        By <%= article.correspondent %>
+                    </p>
+
+                    <p class="article-date">
+                        <%= article.article_date.toLocaleDateString('en-US', 
+                        {
+                            weekday: 'long',
+                            month: 'long',
+                            day: 'numeric',
+                            year: 'numeric'
+                        }) %>
+                    </p>
+
+                    <figure>
+
+                        <img
+                            class="article-image"
+                             src="/images/<%= article.desk_folder %>/<%= article.topic_code.toLowerCase() %>/<%= article.article_id %>.webp"
+                            alt="<%= article.image_alt %>">
+
+                        <figcaption class="article-caption">
+                            <%= article.image_caption %>
+                        </figcaption>
+
+                    </figure>
+
+                    <div class="article-body">
+                        <%- article.body %>
+                    </div>
+
+                    </div>
+                </article>
+            </main>
+            <%- include('partials/belt') %>
+    </body>
+
+</html>

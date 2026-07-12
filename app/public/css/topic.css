@@ -1,0 +1,108 @@
+.topic-page {
+    width: min(1400px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 48px 0 80px;
+}
+
+.topic-header {
+    max-width: 720px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.article-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.article-card {
+    min-width: 0;
+}
+
+.article-card-link {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    color: white;
+    text-decoration: none;
+    background: #222;
+}
+
+.article-card-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition:
+        transform 350ms ease,
+        filter 350ms ease;
+}
+
+.article-card-overlay {
+    position: absolute;
+    inset: auto 0 0;
+    min-height: 24%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 18px;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.88) 0%,
+            rgba(0, 0, 0, 0.56) 55%,
+            rgba(0, 0, 0, 0) 100%
+        );
+
+    transform: translateY(45%);
+    transition: transform 300ms ease;
+}
+
+.article-card-title {
+    margin: 0 0 6px;
+    font-size: 1.15rem;
+    line-height: 1.08;
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+        opacity 250ms ease,
+        transform 300ms ease;
+}
+
+.article-card-date {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+        opacity 250ms ease 40ms,
+        transform 300ms ease 40ms;
+}
+
+.article-card-link:hover .article-card-image,
+.article-card-link:focus-visible .article-card-image {
+    transform: scale(1.04);
+    filter: brightness(0.82);
+}
+
+.article-card-link:hover .article-card-overlay,
+.article-card-link:focus-visible .article-card-overlay {
+    transform: translateY(0);
+}
+
+.article-card-link:hover .article-card-title,
+.article-card-link:hover .article-card-date,
+.article-card-link:focus-visible .article-card-title,
+.article-card-link:focus-visible .article-card-date {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.article-card-link:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}

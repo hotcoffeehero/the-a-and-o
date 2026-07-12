@@ -1,0 +1,18 @@
+.desk-header {
+    max-width: 760px;
+    margin: 0 auto 60px;
+    text-align: center;
+}
+
+.desk-header h1 {
+    margin-bottom: 20px;
+}
+
+.desk-dates {
+    margin-bottom: 24px;
+    font-style: italic;
+}
+
+.desk-description {
+    line-height: 1.7;
+}

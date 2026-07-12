@@ -1,0 +1,22 @@
+<section class="topic-header">
+
+    <p class="topic-desk">
+        <a href="<%= topic.desk_url %>">
+        <%= topic.desk_name %>
+        </a>
+    </p>
+
+    <h1><%= topic.name %></h1>
+
+    <% if (topic.description) { %>
+        <p class="topic-description">
+            <%= topic.description %>
+        </p>
+    <% } %>
+
+    <p class="topic-count">
+        <%= articles.length %>
+        <%= articles.length === 1 ? 'article' : 'articles' %>
+    </p>
+
+</section>

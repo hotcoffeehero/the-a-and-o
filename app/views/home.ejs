@@ -1,0 +1,52 @@
+<!DOCTYPE html> 
+<html>
+        <%- include('partials/head') %>
+    <body>
+        <%- include('partials/header') %>
+        <h2>Latest Articles</h2>
+
+        <% articles.forEach(article =>  { %>
+
+            <article class="article-preview">
+
+            <a href="/article/<%= article.slug %>">
+            <img 
+
+                class="article-image"
+                src="/images/<%= article.desk_folder %>/<%= (article.topic_code || '').toLowerCase() %>/<%= article.article_id %>.webp"
+                alt="<%= article.image_alt  %>"
+                >
+
+            </a>
+
+
+            <h2 class="headline"> 
+
+                <a href="/article/<%= article.slug %>">
+                    <%= article.headline %>
+                </a>
+            </h2>
+
+            <p class="byline">
+                By <%= article.correspondent %>
+            </p>
+            
+            <p class="article-date">
+
+                <%= article.article_date.toLocaleDateString('en-US', {
+                weekday: 'long', 
+                month: 'long',
+                day: 'numeric',
+                year: 'numeric'
+                }) %>
+            </p>
+
+        <p class="excerpt"><%= article.excerpt %></p>
+
+        </article>
+
+        <hr>
+
+        <% }); %>
+    </body>
+</html>

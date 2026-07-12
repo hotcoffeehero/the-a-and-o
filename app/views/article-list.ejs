@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <%- include('partials/head') %>
+    <link rel="stylesheet" href="/css/topic.css">
+    </head>
+<body>
+    <%- include('partials/header') %>
+
+ <main class="topic-page">
+
+    <%- include('partials/topic-header') %>
+
+    <!--article grid-->
+    <section class="article-grid">
+
+    <% articles.forEach(article => { %>
+
+        <article class="article-card">
+
+            <a
+                href="/article/<%= article.slug %>"
+                class="article-card-link"
+            >
+
+                <img
+                    src="/images/<%= topic.desk_folder %>/<%= article.topic_code.toLowerCase() %>/<%= article.article_id %>.webp"
+                    alt="<%= article.image_alt || article.headline %>"
+                    class="article-card-image"
+                >
+
+                <div class="article-card-overlay">
+
+                    <h2 class="article-card-title">
+                        <%= article.headline %>
+                    </h2>
+
+                    <time
+                        class="article-card-date"
+                        datetime="<%= article.article_date.toISOString().split('T')[0] %>"
+                    >
+                        <%= article.article_date.toLocaleDateString(
+                            'en-US',
+                            {
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric'
+                            }
+                        ) %>
+                    </time>
+
+                </div>
+
+            </a>
+
+        </article>
+
+    <% }) %>
+
+</section>    
+
+
+   
+</main>
+
+</body>
+</html>

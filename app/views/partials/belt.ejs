@@ -1,0 +1,43 @@
+<hr>
+
+            <section class="timeline-belt">
+
+                <h2><%= article.topic_name %></h2>
+
+                <div class="belt">
+
+                    <% timeline.forEach(item => { %>
+
+                        <% if (item) { %>
+
+                        <a
+                            href="/article/<%= item.slug %>"
+                            class="belt-card <%= item.slug === article.slug ? 'active' : '' %>">
+
+                            <img
+                                src="/images/<%= article.desk_folder %>/<%= article.topic_code.toLowerCase() %>/<%= item.article_id %>.webp"
+                                alt="<%= item.headline %>">
+
+                            <p>
+                                <%= item.article_date.toLocaleDateString('en-US', {
+                                    month:'short',
+                                    day:'numeric',
+                                    year: 'numeric'
+                                }) %>
+                            </p>
+
+                            <h4><%= item.headline %></h4>
+
+                        </a>
+
+                        <% } else { %>
+
+                            <div class="belt-card empty"></div>
+
+                            <% } %>
+
+                    <% })  %>     
+
+                </div>
+
+            </section>

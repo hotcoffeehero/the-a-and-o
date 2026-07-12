@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+    <%- include('partials/head') %>
+
+<body>
+
+    <%- include('partials/header') %>
+
+    <main>
+
+        <%- include('partials/desk-header') %>
+
+        <hr>
+
+        <!-- Topic banners go here -->
+
+        <section class="topic-list">
+
+            <% topics.forEach(topic => { %>
+
+                <a
+                    class="topic-banner"
+                    href="/topic/<%= topic.slug %>">
+
+                    <img
+                        src="/images/banners/<%= topic.code.toLowerCase() %>.webp"
+                        alt="<%= topic.name %>">
+
+                    <div class="topic-overlay">
+
+                        <h2><%= topic.name %></h2>
+
+        
+                    </div>
+
+                </a>
+
+            <% }) %>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

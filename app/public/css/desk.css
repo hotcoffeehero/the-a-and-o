@@ -1,0 +1,63 @@
+
+
+.topic-list {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.topic-banner {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 1;
+    overflow: hidden;
+    background: #222;
+    color: white;
+    text-decoration: none;
+}
+
+.topic-banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.topic-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 2rem;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.72),
+        rgba(0, 0, 0, 0.08) 55%,
+        transparent
+    );
+}
+
+.topic-overlay h2 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1;
+}
+
+.topic-banner:hover img {
+    transform: scale(1.02);
+}
+
+.topic-banner img {
+    transition: transform 250ms ease;
+}
+
+@media (max-width: 700px) {
+    .topic-banner {
+        aspect-ratio: 4 / 3;
+    }
+
+    .topic-overlay {
+        padding: 1.25rem;
+    }
+}

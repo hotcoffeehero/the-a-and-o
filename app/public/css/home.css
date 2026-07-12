@@ -1,0 +1,10 @@
+
+.article-preview {
+    max-width: 720px;
+    margin: 0 auto 60px auto;
+}
+
+
+.excerpt {
+    line-height: 1.7;
+}

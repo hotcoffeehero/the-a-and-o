@@ -1,0 +1,40 @@
+
+.article {
+    max-width: 720 px;
+    margin: 0 auto;
+}
+
+.article-column {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.article-headline {
+    margin-bottom: 12px;
+}
+
+.byline {
+    margin-bottom: 8px;
+}
+
+.article-date {
+    margin-bottom: 24px;
+}
+
+.article-image, 
+figcaption,
+.article-body {
+   width: 100%;
+}
+
+.article-image {
+    width: 100%;
+    display: block;
+    height: auto;
+    margin-bottom: 24px;
+}
+
+
+
+
+
