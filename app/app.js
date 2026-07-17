@@ -101,9 +101,9 @@ app.get('/topic/:slug', async (req, res) => {
         topic.desk_url = deskRoutes[topic.desk_code];
         topic.desk_folder = deskFolders[topic.desk_code];
 
-        const articlesResult = await pool.query(
-            `
-            SELECT
+       const articlesResult = await pool.query(
+    `
+                SELECT
                 a.article_id,
                 a.headline,
                 a.slug,
@@ -116,8 +116,15 @@ app.get('/topic/:slug', async (req, res) => {
             FROM articles a
             JOIN correspondents c
                 ON a.correspondent_code = c.code
-            WHERE a.topic_code = $1
-              AND a.status = 'published'
+            WHERE (
+                a.topic_code = $1
+                OR a.topic_code IN (
+                    SELECT code
+                    FROM topics
+                    WHERE parent_code = $1
+                )
+            )
+            AND a.status = 'published'
             ORDER BY
                 a.article_date ASC,
                 a.article_id ASC
