@@ -3,19 +3,10 @@ const pool = require('../database/connection');
 
 const router = express.Router();
 
-const deskRoutes = {
-    MOD: '/modern',
-    EARLYMOD: '/early-modern',
-    MED: '/medieval',
-    CLASS: '/classical'
-};
-
-const deskFolders = {
-    CLASS: 'classical',
-    MED: 'medieval',
-    EARLYMOD: 'early-modern',
-    MOD: 'modern'
-};
+const {
+    folders: deskFolders,
+    routes: deskRoutes
+} = require('../config/desks');
 
 // ARTICLE LIST INSIDE EACH TOPIC
 router.get('/topic/:slug', async (req, res) => {

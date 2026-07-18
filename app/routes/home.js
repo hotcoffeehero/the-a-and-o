@@ -3,12 +3,7 @@ const pool = require('../database/connection');
 
 const router = express.Router();
 
-const deskFolders = {
-    CLASS: 'classical',
-    MED: 'medieval',
-    EARLYMOD: 'early-modern',
-    MOD: 'modern'
-};
+const { folders: deskFolders } = require('../config/desks');
 
 // HOMEPAGE
 router.get('/', async (req, res) => {
