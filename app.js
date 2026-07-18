@@ -1,17 +1,20 @@
 const express = require('express');
+const path = require('path');
 const pool = require('./app/database/connection');
+
+const homeRoutes = require('./app/routes/home');
+
 const app = express();
 const PORT = 3000;
 
-
-const path = require('path');
 //tell express to use ejs as the view engine
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'app', 'views'));
-
 //Tell express where static files live
 app.use(express.static(path.join(__dirname,'app', 'public')));
 
+//Routes
+app.use(homeRoutes);
 
 
 const deskRoutes = {
@@ -28,46 +31,6 @@ const deskFolders = {
     EARLYMOD: 'early-modern',
     MOD: 'modern'
 };
-
-
-// HOMEPAGE HOME.EJS
-app.get('/', async (req, res) => {
-    try {
-        const result = await pool.query(`
-            SELECT
-                a.article_id,
-                a.headline,
-                a.slug,
-                a.topic_code,
-                a.desk_code,
-                a.article_date,
-                a.excerpt,
-                a.image_alt,
-                c.name AS correspondent
-            FROM articles a
-            JOIN correspondents c
-                ON a.correspondent_code = c.code
-            WHERE a.status = 'published'
-            ORDER BY a.created_at DESC
-            LIMIT 100
-        `);
-
-        const articles = result.rows.map(article => ({
-            ...article,
-            desk_folder: deskFolders[article.desk_code]
-        }));
-
-        res.render('home', {
-            articles
-        });
-
-    } catch (error) {
-        console.error(error);
-        res.status(500).send('Unable to load homepage');
-    }
-});
-
-
 
 
 //ARTICLE LIST INSIDE EACH topic
