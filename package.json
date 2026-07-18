@@ -17,8 +17,8 @@
     "doc": "docs"
   },
   "scripts": {
-    "start": "node app/app.js",
-    "dev": "nodemon app/app.js",
+    "start": "node app.js",
+    "dev": "nodemon app.js",
     "convert": "node scripts/image-convert.js downloads"
   },
   "dependencies": {

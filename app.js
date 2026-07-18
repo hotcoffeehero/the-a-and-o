@@ -1,5 +1,5 @@
 const express = require('express');
-const pool = require('./database/connection');
+const pool = require('./app/database/connection');
 const app = express();
 const PORT = 3000;
 
@@ -7,10 +7,10 @@ const PORT = 3000;
 const path = require('path');
 //tell express to use ejs as the view engine
 app.set('view engine', 'ejs');
-app.set('views', path.join(__dirname, 'views'));
+app.set('views', path.join(__dirname, 'app', 'views'));
 
 //Tell express where static files live
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname,'app', 'public')));
 
 
 
