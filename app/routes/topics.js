@@ -61,7 +61,13 @@ router.get('/topic/:slug', async (req, res) => {
                     FROM topics
                     WHERE parent_code = $1
                 )
-            )
+                OR EXISTS (
+                SELECT 1
+                FROM article_topics at
+                WHERE at.article_id = a.article_id
+                    AND at.topic_code = $1
+                    )
+                )
             AND a.status = 'published'
             ORDER BY
                 a.article_date ASC,

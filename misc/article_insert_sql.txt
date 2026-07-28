@@ -1,0 +1,32 @@
+BEGIN;
+
+INSERT INTO articles (
+    article_id,
+    headline,
+    article_date,
+    desk_code,
+    correspondent_code,
+    body,
+    topic_code,
+    slug,
+    location,
+    excerpt,
+    seo_title,
+    seo_description,
+    image_caption,
+    image_alt,
+    status
+)
+VALUES (
+    ...
+);
+
+INSERT INTO article_topics (
+    article_id,
+    topic_code
+)
+VALUES
+    ('article_id', 'topic_code'),
+    ('article_id', 'topic_code');
+
+COMMIT;
