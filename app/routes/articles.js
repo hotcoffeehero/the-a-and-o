@@ -16,7 +16,8 @@ router.get('/article/:slug', async (req, res) => {
             SELECT
                 a.*,
                 c.name AS correspondent,
-                t.name AS topic_name
+                t.name AS topic_name,
+                t.slug AS topic_slug
             FROM articles a
             JOIN correspondents c
                 ON a.correspondent_code = c.code

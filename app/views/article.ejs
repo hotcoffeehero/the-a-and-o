@@ -4,6 +4,18 @@
     <body>
         <%- include('partials/header') %>
             <main>
+
+                <div class="topic-banner-link">
+                    <a href="/topic/<%= article.topic_slug %>">
+                <img
+                    src="/images/banners/<%= article.topic_code.toLowerCase() %>.webp"
+                    alt="<%= article.topic_name %>">
+
+                <h2 class="topic-banner-title">
+                    <%= article.topic_name %>
+                </h2>
+                    </a>
+                </div>
                 
                  <article class="article">
 
