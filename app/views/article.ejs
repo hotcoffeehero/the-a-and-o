@@ -40,9 +40,25 @@
 
                     </figure>
 
+                    <% 
+                        const paragraphs = article.body.split(/\n\s*\n/);
+                    %>
+
                     <div class="article-body">
-                        <%- article.body %>
+
+                    <% if (paragraphs.length > 0) { %>
+                        <p>
+                            <strong><%= article.location %>.</strong>
+                            <%= paragraphs[0].trim() %>
+                        </p>
+                    <% } %>
+
+                    <% for (let i = 1; i < paragraphs.length; i++) { %>
+                        <p><%= paragraphs[i].trim() %></p>
+                    <% } %>
+
                     </div>
+
 
                     </div>
                 </article>
