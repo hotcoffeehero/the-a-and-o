@@ -1,12 +1,19 @@
 <section class="topic-header">
 
-    <p class="topic-desk">
-        <a href="<%= topic.desk_url %>">
-        <%= topic.desk_name %>
-        </a>
-    </p>
+    <div class="topic-banner-link">
+        <div class="topic-banner-frame">
 
-    <h1><%= topic.name %></h1>
+            <img
+                src="/images/banners/<%= topic.code.toLowerCase() %>.webp"
+                alt="<%= topic.name %>"
+            >
+
+            <h1 class="topic-banner-title">
+                <%= topic.name %>
+            </h1>
+
+        </div>
+    </div>
 
     <% if (topic.description) { %>
         <p class="topic-description">
