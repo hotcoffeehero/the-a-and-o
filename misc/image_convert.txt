@@ -1,6 +1,0 @@
-npm run convert -- category_folder/file_name.ext desk_folder topic_code filename
-
-
-example:
-
-npm run convert -- modern/pac/pac00001-mukden.png modern pac pac00001
